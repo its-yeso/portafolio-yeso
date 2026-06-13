@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio 2026 - Yeso</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           CONFIGURACIÓN GLOBAL (Esto afecta a toda la página)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Centramos todo el sitio web para que en pantallas gigantes no se deforme */
+            max-width: 1920px; 
+            margin: 0 auto;
+            background-color: #ffffff; /* Fondo blanco general */
+            overflow-x: hidden; /* Evita que la página se desplace hacia los lados */
+			zoom: 70%;
+        }
+
+        /* Estilos generales para los textos */
+        h1, h2, h3, h4, .titulo {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-weight: 700; /* Negrita */
+            font-style: italic; /* Cursiva */
+            color: #000000;
+        }
+
+        p, .texto-cuerpo {
+            font-family: 'EB Garamond', serif;
+            font-weight: 400;
+            color: #000000;
+            line-height: 1.5; /* Espacio entre líneas para facilitar la lectura */
+        }
+
+        /* Estilo base para todas las secciones */
+        .seccion {
+            width: 100%;
+            position: relative; /* Permite mover elementos libremente dentro de su propia sección */
+            overflow: hidden;
+        }
+
+        /* Estilo genérico para los cuadros rojos (Donde irán tus imágenes) */
+        .caja-roja {
+
+			cursor: pointer;
+            /* En el futuro, para poner una imagen aquí borrarás el 'background-color: red;' 
+               y usarás: background-image: url('ruta/de/tu/imagen.jpg'); 
+               background-size: cover; background-position: center; */
+        }
+
+        /* Estilo genérico para las franjas azules superiores */
+        .franja-azul {
+            width: 100%;
+            height: 150px; /* Alto aproximado basado en tus diseños */
+            background-color: black;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+		/* ==========================================================================
+           BARRA DE NAVEGACIÓN (NAVBAR)
+           ========================================================================== */
+        .navbar {
+            position: fixed; /* Se queda pegada arriba */
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 150px; /* Alineado con el padding de tus secciones */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999; /* Asegura que esté por encima de todo */
+            transition: all 0.4s ease; /* Transición suave de colores */
+            background-color: transparent;
+            color: white; /* Estado inicial (Navbar 1) */
+        }
+
+        /* Estado cuando hacemos scroll (Navbar 2) */
+        .navbar.scrolled {
+            background-color: white;
+            color: black;
+            padding: 15px 150px; /* Se hace un poquito más delgada al bajar */
+        }
+
+        /* Configuración del Logo */
+        .nav-logo img {
+            height: 70px;
+            transition: filter 0.4s ease;
+        }
+
+        /* ¡Truco de magia! Invierte los colores del logo al hacer scroll */
+        .navbar.scrolled .nav-logo img {
+            filter: invert(1); /* Pasa tu logo blanco a negro automáticamente */
+        }
+
+        /* Contenedor de los enlaces */
+        .nav-links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Espacio entre la fila de arriba y la de abajo */
+        }
+
+        .nav-row {
+            display: flex;
+            gap: 40px; /* Espacio entre cada botón */
+        }
+
+        /* Para hacer el efecto escalonado (la fila de abajo un poco más a la derecha) */
+        .bottom-row {
+            margin-left: 80px; 
+        }
+
+        /* Estilo de los textos de los botones */
+        .nav-row a {
+            text-decoration: none;
+            color: inherit; /* Hereda el blanco o negro según el estado */
+            font-family: 'Roboto Condensed', sans-serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Espacio entre el círculo y el texto */
+            transition: transform 0.2s ease;
+        }
+
+        .nav-row a:hover {
+            transform: scale(1.05); /* Efecto sutil al pasar el mouse */
+        }
+
+        /* Estilo de los circulitos numerados */
+        .nav-num {
+            background-color: white;
+            color: black;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-family: 'Roboto Condensed', sans-serif;
+            font-weight: 700;
+            font-style: italic;
+            transition: all 0.4s ease;
+        }
+
+        /* Invertir los circulitos al hacer scroll */
+        .navbar.scrolled .nav-num {
+            background-color: black;
+            color: white;
+        }
+        /* ==========================================================================
+           SECCIÓN 1: INTRODUCCIÓN
+           ========================================================================== */
+        #sec-1-intro {
+            height: 1080px;
+            display: flex; /* Flexbox nos ayuda a poner elementos uno al lado del otro */
+            align-items: center; /* Centra el contenido verticalmente */
+            justify-content: space-between;
+            padding: 0 150px; /* Espacio a los lados */
+			background-image: url('img/1-intro-Bg.webp'); 
+            background-size: auto; background-position: center; */
+		}
+        
+        .intro-textos {
+            width: 45%; /* La mitad izquierda de la pantalla */
+		}
+        
+        .intro-textos h1 {
+            font-size: 80px;
+            margin-bottom: 40px;
+        }
+        
+        .intro-textos p {
+            font-size: 24px;
+        }
+
+        .intro-imagen {
+            width: 45%;
+            height: 500px; /* Altura del cuadro rojo inicial */
+			background-image: url('jpg/1-intro-logo.png'); 
+            background-size: auto; background-position: center;
+			background-repeat: no-repeat;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 2: SOBRE MÍ
+           ========================================================================== */
+        #sec-2-sobre-mi {
+            height: 1080px;
+            padding: 250px;
+			background-image: url('img/2-sobremi-Bg.webp'); 
+            background-size: auto; background-position: center;
+        }
+
+        #sec-2-sobre-mi h1 {
+            font-size: 60px;
+            margin-bottom: 250px; /* Empuja el texto de abajo hacia el centro */
+        }
+
+        #sec-2-sobre-mi p {
+            font-size: 24px;
+            max-width: 600px; /* Evita que el texto se estire por toda la pantalla */
+        }
+
+        /* ==========================================================================
+           SECCIÓN 3: MIS REDES
+           ========================================================================== */
+        #sec-3-redes {
+            height: 1388px;
+            padding: 200px 150px 100px 150px; /* Deja espacio arriba para la franja azul */
+			background-image: url('img/Recurso 11.webp'); 
+            background-size: auto; background-position: bottom;
+			background-repeat: no-repeat;
+        }
+
+        .grid-redes {
+            display: flex;
+            flex-direction: column;
+            gap: 40px; /* Espacio entre la fila de arriba y la de abajo */
+            height: 100%;
+        }
+
+        .grid-fila-1, .grid-fila-2 {
+            display: flex;
+            gap: 50px; /* Espacio entre los cuadros rojos horizontales */
+            height: 50%;
+        }
+
+        /* Proporciones de los cuadros de la primera fila */
+        .redes-caja-grande { width: 45%; }
+        .redes-caja-vertical { width: 25%; }
+
+        /* Proporciones de los cuadros de la segunda fila (3 iguales) */
+        .redes-caja-cuadrada { width: 33.33%; }
+
+        /* ==========================================================================
+           SECCIÓN 4: COLABORACIÓN MARCAS
+           ========================================================================== */
+        #sec-4-marcas {
+            height: 1807px;
+            padding: 150px;
+            display: flex;
+            flex-direction: column;
+            gap: 100px;
+			background-image: url('img/Recurso 12.webp'); 
+			background-size: cover; background-position: center;
+			background-repeat: no-repeat;
+        }
+        .marcas-fila-1 {
+            display: flex;
+            justify-content: center; /* Centra los cuadros en la pantalla */
+            gap: 700px;
+            height: 45%;
+        }
+		
+        .marcas-fila {
+            display: flex;
+            justify-content: center; /* Centra los cuadros en la pantalla */
+            gap: 300px;
+            height: 45%;
+        }
+
+        .marca-caja {
+            width: 300px; /* Ancho de cada caja roja de marcas */
+            height: 100%;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 5: GRITA FEST
+           ========================================================================== */
+        #sec-5-grita {
+            height: 2821px;
+            background-image: url('img/Recurso 13.webp'); 
+			background-size: cover; background-position: center;
+			background-repeat: no-repeat;
+			/* Aquí luego agregarás la imagen de fondo de todo el festival */
+        }
+
+        .grita-titulo {
+            position: absolute;
+            top: 150px; /* Debajo de la franja azul */
+            right: 150px;
+            font-size: 60px;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 6: METAMORFOSIS
+           ========================================================================== */
+        #sec-6-meta {
+            height: 2914px;
+			background-image: url('img/Recurso 22.webp'); 
+			background-size: cover; background-position: center;
+			background-repeat: no-repeat;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 7: PÁGINA (PAG / GATO)
+           ========================================================================== */
+        #sec-7-pag {
+            height: 4261px;
+			background-image: url('img/Recurso 23.webp'); 
+			background-size: auto; background-position: bottom;
+			background-repeat: no-repeat;
+        }
+
+        .gato-contenedor {
+            position: absolute;
+            top: 789px; /* Ajusta este valor para bajar o subir el gato */
+            right: 200px;
+            width: 400px;
+        }
+
+        .gato-texto {
+            font-family: 'EB Garamond', serif;
+            font-size: 26px;
+            margin-bottom: 10px;
+            transform: rotate(-5deg); /* Da la inclinación al texto como en tu diseño */
+            display: block;
+        }
+
+        .gato-caja {
+            width: 100%;
+            height: 400px;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 8: ECLIPSE
+           ========================================================================== */
+        #sec-8-eclipse {
+            height: 3240px;
+			background-image: url('img/Recurso 24.webp'); 
+			background-size: cover; background-position: center;
+			background-repeat: no-repeat;
+            /* Espacio preparado para tu imagen futura */
+        }
+
+        /* ==========================================================================
+           SECCIÓN 9: BRASS
+           ========================================================================== */
+        #sec-9-brass {
+            height: 2619px;
+			background-image: url('img/aa.webp'); 
+			background-size: auto; background-position: bottom;
+			background-repeat: no-repeat;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 10: ARTE
+           ========================================================================== */
+        #sec-10-arte {
+            height: 2899px;
+			background-image: url('img/Recurso 26.webp'); 
+			background-size: auto; background-position: bottom;
+			background-repeat: no-repeat;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 11: CONTACTO
+           ========================================================================== */
+        #sec-11-contacto {
+            height: 1080px;
+			background-image: url('img/Recurso 27.webp'); 
+			background-size: auto; background-position: bottom;
+			background-repeat: no-repeat;
+        }
+
+        .contacto-titulo {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%); /* Esto centra el texto horizontalmente de forma exacta */
+            font-size: 50px;
+        }
+
+        .contacto-info {
+            position: absolute;
+            bottom: 200px;
+            right: 150px;
+            text-align: right; /* Alinea los textos hacia la derecha */
+        }
+
+        .contacto-info p {
+            font-family: 'Roboto Condensed', sans-serif; /* Según el diseño, este texto es sans-serif itálico */
+            font-weight: 700;
+            font-style: italic;
+            font-size: 35px;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+<nav id="mi-navbar" class="navbar">
+        <div class="nav-logo">
+            <a href="#sec-1-intro"><img src="jpg/1-intro-logo.png" alt="Logo Yeso"></a>
+        </div>
+        <div class="nav-links-container">
+            <div class="nav-row top-row">
+                <a href="#sec-1-intro"><span class="nav-num">1</span> Inicio</a>
+                <a href="#sec-3-redes"><span class="nav-num">3</span> Redes</a>
+                <a href="#sec-7-pag"><span class="nav-num">5</span> Branding</a>
+                <a href="#sec-11-contacto"><span class="nav-num">7</span> Contacto</a>
+            </div>
+            <div class="nav-row bottom-row">
+                <a href="#sec-2-sobre-mi"><span class="nav-num">2</span> Sobre mí</a>
+                <a href="#sec-5-grita"><span class="nav-num">4</span> Fotografía</a>
+                <a href="#sec-10-arte"><span class="nav-num">6</span> Arte</a>
+            </div>
+        </div>
+    </nav>
+ 
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mi-navbar');
+            // Si el usuario baja más de 50 píxeles, le agregamos la clase "scrolled"
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                // Si regresa arriba del todo, se la quitamos
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+	
+    <section id="sec-1-intro" class="seccion">
+        <div class="intro-textos" style="color: white;">
+			
+            <h1 style="color: white;">Portafolio 2026</h1>
+            <p style="color: white;"><strong>Hola, seres humanos:</strong> este portafolio no es solo una recopilación de proyectos, es un registro de exploración constante dentro del diseño gráfico, un intento de llegar antes de que las ideas se vuelvan tendencia, de habitar ese espacio previo donde todo es posibilidad; aquí lo visual se construye desde lo tangible, desde texturas nacidas de la fotografía que buscan sentirse reales, casi tocables, y cada pieza funciona como un fragmento de una narrativa más grande, donde la intención, el error y la experimentación conviven para darle forma a un lenguaje propio.</p>
+        </div>
+        <div class="intro-imagen"></div>
+    </section>
+
+    <section id="sec-2-sobre-mi" class="seccion">
+        <h1 style="color: white;">Sobre Mí</h1>
+        <p style="color: white;">Soy Juan Nicolás Echeverry Galvis, conocido como "Yeso". Estudiante de Diseño Gráfico de la Universidad Católica Luis Amigó en Manizales, con experiencia en grabación y edición de videos en formatos verticales y horizontales, ideales para redes sociales. Disfruto explorar los medios análogos, especialmente la pintura, como parte fundamental de mi proceso creativo al igual de complementar la escritura con todo este proceso.</p>
+    </section>
+
+    <section id="sec-3-redes" class="seccion">
+        <div class="franja-azul" style="background-image: url('jpg/1 1.png'); background-size: auto; background-position: center; background-repeat: no-repeat;"></div>
+        <div class="grid-redes">
+            <div class="grid-fila-1">
+                <div class="caja-roja redes-caja-grande" onclick="window.location.href='https://www.youtube.com/watch?v=tt-R501Ytpc'"></div>  
+                <div class="caja-roja redes-caja-vertical" onclick="window.location.href='https://www.youtube.com/shorts/Zw_XVZR1kIY'"></div>
+                <div class="caja-roja redes-caja-vertical" onclick="window.location.href='https://www.youtube.com/shorts/sGbCOG0RJFg'"></div>
+            </div>
+            <div class="grid-fila-2">
+                <div class="caja-roja redes-caja-cuadrada" onclick="window.location.href='https://www.youtube.com/shorts/cV5SX2DONC0'"></div>
+                <div class="caja-roja redes-caja-cuadrada" onclick="window.location.href='https://www.youtube.com/shorts/t-25kQRDC04'"></div>
+                <div class="caja-roja redes-caja-cuadrada" onclick="window.location.href='https://www.youtube.com/shorts/QyJtWtPsmn0'"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-4-marcas" class="seccion">
+        <div class="marcas-fila-1">
+            <div class="caja-roja marca-caja" onclick="window.location.href='https://www.instagram.com/reel/DWgvoB2hmk_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=='"></div>
+            <div class="caja-roja marca-caja" onclick="window.location.href='https://www.instagram.com/reel/DWUN1zvRCTU/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=='"></div>
+        </div>
+        <div class="marcas-fila">
+            <div class="caja-roja marca-caja" onclick="window.location.href='https://www.instagram.com/reel/DVWwdkZD0tV/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=='"></div>
+            <div class="caja-roja marca-caja" onclick="window.location.href='https://www.instagram.com/reel/DUoypO2D5Ps/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=='"></div>
+            <div class="caja-roja marca-caja" onclick="window.location.href='https://www.instagram.com/reel/DUuCVNtDWzH/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=='"></div>
+        </div>
+    </section>
+
+    <section id="sec-5-grita" class="seccion">
+        <div class="franja-azul" style="background-image: url('jpg/1 2.png'); background-size: COVER; background-position: center; background-repeat: no-repeat;"></div>
+        <h2 class="grita-titulo" style="color: white;">GRITA FEST 2025</h2>
+    </section>
+
+    <section id="sec-6-meta" class="seccion">
+        <div class="franja-azul" style="background-image: url('jpg/1 3.png'); background-size: COVER; background-position: center; background-repeat: no-repeat;"></div>
+        </section>
+
+    <section id="sec-7-pag" class="seccion">
+        <div class="franja-azul" style="background-image: url('jpg/1 4.png'); background-size: COVER; background-position: center; background-repeat: no-repeat;"></div>
+        <div class="gato-contenedor">
+            <span class="gato-texto">Click en el gato para más</span>
+            <div class="caja-roja gato-caja" onclick="window.location.href='https://www.instagram.com/pag.001___/'"></div>
+        </div>
+    </section>
+
+    <section id="sec-8-eclipse" class="seccion">
+        </section>
+
+    <section id="sec-9-brass" class="seccion">
+        <div class="franja-azul" style="background-image: url('jpg/1 5.png'); background-size: COVER; background-position: center; background-repeat: no-repeat;"></div>
+    </section>
+
+    <section id="sec-10-arte" class="seccion">
+        <div class="franja-azul" style="background-image: url('jpg/1 6.png'); background-size: COVER; background-position: center; background-repeat: no-repeat;"></div>
+    </section>
+
+    <section id="sec-11-contacto" class="seccion">
+    
+    </section>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mi-navbar');
+            // Si el usuario baja más de 50 píxeles, le agregamos la clase "scrolled"
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                // Si regresa arriba del todo, se la quitamos
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+	
+</body>
+</html>
